@@ -51,7 +51,7 @@ Your tasks:
 
 ### 5) EXPLANATION.md (required)
 
-Create `EXPLANATION.md` (max 250 words) containing:
+Create `EXPLANATION.md` containing:
 
 - **What was the bug?**
 - **Why did it happen?**
