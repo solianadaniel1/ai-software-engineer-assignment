@@ -16,12 +16,9 @@ export class HttpClient {
     const api = opts?.api ?? false;
     const headers = opts?.headers ?? {};
 
-    if (api) {
-      // BUG: truthiness + instanceof check misses the "plain object" token case.
-      if (
-        !this.oauth2Token ||
-        (this.oauth2Token instanceof OAuth2Token && this.oauth2Token.expired)
-      ) {
+    if (api) { 
+      const token = this.oauth2Token;
+      if (!(token instanceof OAuth2Token) || token.expired) {
         this.refreshOAuth2();
       }
 
